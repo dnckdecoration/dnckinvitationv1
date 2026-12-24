@@ -18,7 +18,7 @@
 .u .tk{text-wrap:pretty}.u .atas{--z:18px}.u .salam{--z:18px;font-weight:700;color:var(--ak)}.u .smb{--z:16px;font-weight:700;color:var(--ak)}
 .u .tgl{--z:18px}.u .arab{--z:25px;font-family:Amiri,serif;line-height:1.8;direction:rtl;color:var(--jd)}.u .kut{--z:19px;line-height:1.6}
 .u .nama{display:flex;flex-direction:column;align-items:center;color:var(--jd);font-family:var(--fn),serif;line-height:1;width:100%}
-.u .nama .np{--z:74px;white-space:nowrap}.u .nama .dan{--z:38px;color:var(--ak);line-height:1}.u .nl{max-width:100%}
+.u .nama .np{--z:74px;white-space:normal;text-wrap:balance;overflow-wrap:normal;word-break:normal;max-width:100%}.u .nama .dan{--z:38px;color:var(--ak);line-height:1}.u .nl{max-width:100%}
 /* tombol */
 .u .tb{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:9px 22px;border:0;border-radius:8px;background:var(--tb);color:var(--tt);font-weight:700;--z:16px;font-size:calc(var(--z)*var(--uk,1));line-height:1.25;text-decoration:none;cursor:pointer;max-width:100%}
 .u .tb.tp{background:transparent;color:inherit;border:1.5px solid var(--tp);min-height:44px;padding:7px 17px;font-weight:600;--z:15px}
@@ -145,3 +145,7 @@
 .tm-studio .j-sampul .lb0{padding-top:118px;padding-bottom:86px;gap:12px}.tm-studio .j-sampul .bt-oval{width:172px}.tm-studio .j-sampul .hs-bawah{width:118px}.tm-studio .j-mundur .lb0{padding-top:172px}.tm-studio .j-penutup .lb0{padding-top:186px;padding-bottom:190px}.tm-studio .j-ayat .lb0,.tm-studio .j-mempelai .lb0,.tm-studio .j-amplop .lb0,.tm-studio .j-busana .lb0,.tm-studio .j-bebas .lb0{padding-bottom:210px}.tm-studio .polos .lb0{padding-top:84px!important;padding-bottom:84px!important}.tm-studio .ta-selang .ct .ft{padding:0;aspect-ratio:3/4;transform:none!important}.tm-studio .kl i{background:#FBF6EC}.tm-studio .hs-tirai{top:-6px}
 @media(max-height:740px){.u.hidup .tutup .bt-oval{width:126px}}
 .tm-majalah .ta-tanpa.j-sampul .bwh{align-items:flex-start}
+
+/* anti-melebihi area: kata sangat panjang dipecah, teks pas lebar */
+.u .tx,.u h1,.u h2,.u h3,.u p,.u blockquote{overflow-wrap:break-word;max-width:100%}.u .nama{max-width:100%}
+.u .lgk{display:flex;justify-content:center;align-items:center;width:100%;margin:28px auto 6px;color:var(--tk,currentColor);opacity:.92}.u .lgk[hidden]{display:none}.u .lgk img{display:block;max-width:86%;height:auto;object-fit:contain}.u .lgk svg{max-width:86%}
