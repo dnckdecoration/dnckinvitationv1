@@ -6,7 +6,7 @@
  */
 (function (G) {
   'use strict';
-  const W = 400, H = 780, YMIN = 350, YMAX = 754, NAV = 124, ZOOM = 1.55;
+  const W = 400, NAV = 124, ZOOM = 1.55; let H = 780, YMIN = 350, YMAX = 754, PS = 1;
   const es = (s) => G.Und.es(s), ik = (n, s) => G.Und.ik(n, s);
   const ST = {
     mempelai: { ik: 'heart', nama: 'Mempelai', judul: 'Dua hati, satu cerita', bx: 200, by: 322, px: 200, py: 376, jenis: ['pembuka', 'ayat', 'mempelai', 'keluarga', 'cerita'] },
@@ -25,6 +25,7 @@
   const NAMA = ['Rina', 'KDM', 'Bimo', 'Sari', 'Dewi', 'Agus'];
 
   const tokohP = (c) => { const DN = G.Dunia, ter = DN.mix(c.baju, '#FFFFFF', .5); return c.jk === 'p' ? { jk: 'p', gaya: 'beskap', rm: 'peci', kulit: c.kulit, rambut: c.rambut, baju: c.baju, baju2: '#8A5A2B' } : c.jk === 'w' ? { jk: 'w', gaya: 'kebaya', rm: 'sanggul', kulit: c.kulit, rambut: c.rambut, baju: c.baju, baju2: '#8A5A2B' } : { jk: 'w', gaya: 'kebaya', rm: 'jilbab', kulit: c.kulit, rambut: c.rambut, baju: c.baju, baju2: ter }; };
+  const NPCV = [{ jk: 'p', gaya: 'beskap', rm: 'blangkon' }, { jk: 'w', gaya: 'kebaya', rm: 'sanggul', aks: 'bunga' }, { jk: 'w', gaya: 'kebaya', rm: 'jilbab' }, { jk: 'p', gaya: 'jas', rm: 'rapi', aks: 'kacamata' }, { jk: 'w', gaya: 'gaun', rm: 'kepang' }, { jk: 'p', gaya: 'beskap', rm: 'peci' }, { jk: 'w', gaya: 'hanbok', rm: 'pendek' }, { jk: 'p', gaya: 'jas', rm: 'ikal' }];
   const svgP = (c, k) => G.Dunia.svgT(tokohP(c), k);
 
   // ---------- Peta ----------
@@ -55,7 +56,8 @@
     const gerbang = `<g transform="translate(200 776)">${by(0, 4, 74, 10, .25)}<rect x="-62" y="-66" width="12" height="70" rx="3" fill="${kayu}"/><rect x="50" y="-66" width="12" height="70" rx="3" fill="${kayu}"/><path d="M-80 -62Q0 -100 80 -62L80 -52Q0 -90 -80 -52Z" fill="${kayuT}"/><path d="M-66 -64Q0 -94 66 -64" stroke="${c.e}" stroke-width="3" fill="none"/></g>`;
     const langit = mm ? `${Hh.bintang(36, 3, c.tk, 190)}${Hh.bulan(318, 74, 20, c.mt, c.l1)}` : `${Hh.bulan(318, 76, 22, c.mt)}${Hh.awan(76, 80, 1, c.gl)}${Hh.awan(250, 120, .8, c.gl)}`;
     const kunang = mm ? Hh.kunang(18, 9, c.mt, 360, 750) : '';
-    return `<svg class="jl-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="jlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${gr}"/><stop offset="1" stop-color="${gr2}"/></linearGradient></defs><g transform="translate(0 -300)">${r.svg}</g>${langit}<path d="M0 332C50 312 112 338 172 324S300 314 400 330V${H}H0Z" fill="url(#jlg)"/>${Hh.rumput(360, c.tn, 5)}${pohon}${semak}<path d="${jln}" stroke="${batuT}" stroke-width="72" fill="none" stroke-linecap="round"/><path d="${jln}" stroke="${batu}" stroke-width="64" fill="none" stroke-linecap="round"/><path d="${jln}" stroke="${batuT}" stroke-width="58" fill="none" stroke-dasharray="3 15" opacity=".5"/><path d="${jln}" stroke="${batuT}" stroke-width="38" fill="none" stroke-dasharray="3 19" stroke-dashoffset="9" opacity=".45"/>${cab}${bunga}${lampu}${pelam}${props}${gerbang}${kunang}</svg>`;
+    const orn = G.Ornamen ? G.Ornamen.lapis(d.adegan, c, mm, st, [doc.inti && doc.inti.a && doc.inti.a.panggil, doc.inti && doc.inti.b && doc.inti.b.panggil]) : { bawah: '', atas: '' };
+    return `<svg class="jl-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="jlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${gr}"/><stop offset="1" stop-color="${gr2}"/></linearGradient></defs><g transform="translate(0 -300)">${r.svg}</g>${langit}<path d="M0 332C50 312 112 338 172 324S300 314 400 330V${H}H0Z" fill="url(#jlg)"/>${Hh.rumput(360, c.tn, 5)}${pohon}${semak}<path d="${jln}" stroke="${batuT}" stroke-width="72" fill="none" stroke-linecap="round"/><path d="${jln}" stroke="${batu}" stroke-width="64" fill="none" stroke-linecap="round"/><path d="${jln}" stroke="${batuT}" stroke-width="58" fill="none" stroke-dasharray="3 15" opacity=".5"/><path d="${jln}" stroke="${batuT}" stroke-width="38" fill="none" stroke-dasharray="3 19" stroke-dashoffset="9" opacity=".45"/>${cab}${bunga}${lampu}${orn.bawah}${pelam}${props}${gerbang}${orn.atas}${kunang}</svg>`;
   }
 
   // ---------- Dunia ----------
@@ -65,6 +67,11 @@
     const aktif = new Set(DN.aktifB(doc).map((b) => b.jenis)), st = {};
     URUT.forEach((k) => { const s = Object.assign({}, ST[k]); if (k === 'photobox' ? d.photobox !== false : s.jenis.some((j) => aktif.has(j))) { s.nama = (d.papan && d.papan[k]) || s.nama; st[k] = s; } });
     if (doc.tanpaFoto) delete st.galeri;
+    const lk = G.Lukisan ? G.Lukisan.pilih(d) : null; H = 780; YMIN = 350; YMAX = 754; PS = 1;
+    if (lk) {
+      const f = W / lk.w; H = Math.round(lk.h * f); YMIN = Math.round(H * .1); YMAX = H - 26; PS = .6;
+      Object.keys(st).forEach((k) => { const a = lk.st[k]; if (!a) return; Object.assign(st[k], { bx: a.x * f, by: a.y * f, bw: a.w * f, bh: a.h * f, px: a.sx * f, py: a.sy * f }); });
+    }
     const ada = Object.keys(st), tamuAwal = (o.tamu || '').trim() || 'Tamu Undangan', inti = doc.inti || { a: {}, b: {} };
     const jud = `${es(inti.a.panggil || 'A')} <i>&amp;</i> ${es(inti.b.panggil || 'B')}`;
     const tgl = G.Und.tgl(inti.tanggal || '') || '';
@@ -74,7 +81,7 @@
     const kep = (k, n) => `<button type="button" class="jl-kp" data-jl="bentuk" data-v="${k}" role="radio" aria-checked="false"><span class="jl-kv"></span><b>${n}</b></button>`;
     const sw = (g, arr) => arr.map(([c, n]) => `<button type="button" class="jl-sw" data-jl="${g}" data-v="${c}" role="radio" aria-checked="false" aria-label="${n}"><i style="background:${c}"></i></button>`).join('');
     root.innerHTML = `<div class="jl-kw">
-      <div class="jl-vp" aria-hidden="false"><div class="jl-dn"></div></div>
+      <div class="jl-vp" aria-hidden="false"><div class="jl-dn"></div></div>${G.Ornamen && !lk ? G.Ornamen.sudut() : ''}
       <div class="jl-ui">
         <div class="jl-atas" role="status"><span class="jl-lg">${ik('heart', 22)}</span><span class="jl-tt">Dekati papan untuk membuka</span></div>
         <div class="jl-aksi"><button type="button" class="jl-bt jl-ms" data-u="musik" aria-label="Musik">${ik('music', 21)}</button><button type="button" class="jl-bt" data-jl="zoom" aria-label="Perbesar peta" aria-pressed="false">${ik('zoom-in', 21)}</button><button type="button" class="jl-bt" data-jl="menu" aria-label="Menu" aria-expanded="false">${ik('menu', 21)}</button></div>
@@ -95,13 +102,20 @@
     const $ = (s) => root.querySelector(s), dn = $('.jl-dn'), vp = $('.jl-vp'), ui = $('.jl-ui'); root.style.setProperty('--jl-gr', '#17130f');
     // ----- isi dunia
     const tkP = (x, k) => `<div class="jl-tk ${k}">${x}</div>`;
-    const lbl = ada.map((k) => `<button type="button" class="jl-bd" data-jl="ke" data-v="${k}" style="left:${st[k].bx}px;top:${st[k].by + 14}px"><span>${ik(st[k].ik, 16)}${es(st[k].nama)}${ik('chevron-right', 15)}</span></button>`).join('');
+    const lbl = ada.map((k) => lk
+      ? `<button type="button" class="jl-bd lk" data-jl="ke" data-v="${k}" style="left:${st[k].bx.toFixed(1)}px;top:${st[k].by.toFixed(1)}px;min-width:${st[k].bw.toFixed(1)}px;min-height:${st[k].bh.toFixed(1)}px"><span>${ik(st[k].ik, 12)}${es(st[k].nama)}${ik('chevron-right', 11)}</span></button>`
+      : `<button type="button" class="jl-bd" data-jl="ke" data-v="${k}" style="left:${st[k].bx}px;top:${st[k].by + 14}px"><span>${ik(st[k].ik, 16)}${es(st[k].nama)}${ik('chevron-right', 15)}</span></button>`).join('')
+      + (lk ? `<div class="jl-tgn" style="left:${(lk.tamu.x * W / lk.w).toFixed(1)}px;top:${(lk.tamu.y * W / lk.w).toFixed(1)}px;min-width:${(lk.tamu.w * W / lk.w).toFixed(1)}px;min-height:${(lk.tamu.h * W / lk.w).toFixed(1)}px"><span>${ik('users', 11)}${es(tamuAwal)}</span></div>` : '');
     const couple = `<div class="jl-pas" style="left:200px;top:324px">${G.Dunia.svgT(Object.assign({}, d.a, { buket: d.a.buket !== false }), 'k1')}${G.Dunia.svgT(d.b, 'k2')}</div>`;
     const wishes = (o.ucapan || []).filter((w) => w && w.ucapan).map((w) => ({ t: w.ucapan, n: w.nama })); if (!wishes.length) SAPA.forEach((t, i) => wishes.push({ t, n: NAMA[i] }));
     const nm = (o.ucapan || []).map((w) => String(w.nama || '').split(' ')[0]).filter(Boolean);
-    const NN = (nm.length ? nm : NAMA).slice(0, 4), rg = (() => { let h = 7; return () => { h = (h * 1664525 + 1013904223) % 4294967296; return h / 4294967296; }; })();
-    const npc = d.npc === false ? [] : NN.map((n, i) => { const jk = i % 2 ? 'w' : 'p', c = { jk: i === 2 ? 'h' : jk, baju: BAJU[(i * 3 + 1) % 8][0], kulit: KULIT[(i + 1) % 5][0], rambut: RAMBUT[(i * 2) % 6][0] }; const el = document.createElement('div'); el.className = 'jl-pj jl-np'; el.innerHTML = `<span class="jl-ny">${es(n)}</span><div class="jl-tk">${svgP(c, 'np')}</div>`; return { el, x: 60 + rg() * 280, y: 400 + rg() * 300, tx: 0, ty: 0, w: rg() * 3 }; });
-    dn.innerHTML = peta(doc, d, st) + `<div class="jl-gb" aria-live="off"><b></b><span></span></div>${couple}${lbl}`;
+    const NN = (nm.length ? nm : NAMA).slice(0, 6), rg = (() => { let h = 7; return () => { h = (h * 1664525 + 1013904223) % 4294967296; return h / 4294967296; }; })();
+    const npc = d.npc === false ? [] : NN.map((n, i) => { const v = NPCV[i % NPCV.length], bj = BAJU[(i * 3 + 1) % 8][0], c = Object.assign({}, v, { kulit: KULIT[(i + 1) % 5][0], rambut: RAMBUT[(i * 2) % 6][0], baju: bj, baju2: v.rm === 'jilbab' ? G.Dunia.mix(bj, '#FFFFFF', .5) : G.Dunia.mix(bj, '#8A5A2B', .55) }); const el = document.createElement('div'); el.className = 'jl-pj jl-np'; el.innerHTML = `<span class="jl-ny">${es(n)}</span><div class="jl-tk">${G.Dunia.svgT(c, 'np')}</div>`; return { el, x: 60 + rg() * 280, y: YMIN + 40 + rg() * (YMAX - YMIN - 70), tx: 0, ty: 0, w: rg() * 3 }; });
+    dn.style.height = H + 'px';
+    dn.innerHTML = lk
+      ? `<svg class="jl-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><image href="${lk.src}" width="${W}" height="${H}" preserveAspectRatio="none"/></svg><div class="jl-gb" aria-live="off" hidden><b></b><span></span></div>${lbl}`
+      : peta(doc, d, st) + `<div class="jl-gb" aria-live="off"><b></b><span></span></div>${couple}${lbl}`;
+    root.classList.toggle('jl-lk', !!lk);
     const pe = document.createElement('div'); pe.className = 'jl-pj jl-me'; pe.innerHTML = `<span class="jl-ny jl-sa"></span><div class="jl-tk"></div>`; dn.append(pe); npc.forEach((n) => dn.append(n.el));
     const ping = document.createElement('i'); ping.className = 'jl-ping'; dn.append(ping);
     const gb = $('.jl-gb'); let wi = 0; const putarW = () => { const w = wishes[wi++ % wishes.length]; gb.classList.remove('on'); setTimeout(() => { gb.querySelector('span').textContent = w.t; gb.querySelector('b').textContent = w.n; gb.classList.add('on'); }, diam ? 0 : 400); }; putarW(); const wj = setInterval(putarW, 7000);
@@ -110,11 +124,11 @@
     const segar = () => { root.querySelectorAll('.jl-kp').forEach((b) => { const k = b.dataset.v, on = pl.jk === k; b.setAttribute('aria-checked', on); b.querySelector('.jl-kv').innerHTML = svgP(Object.assign({}, pl, { jk: k }), ''); }); [['baju', 'baju'], ['kulit', 'kulit'], ['rambut', 'rambut']].forEach(([g, f]) => root.querySelectorAll(`[data-jl="${g}"]`).forEach((b) => b.setAttribute('aria-checked', b.dataset.v.toUpperCase() === pl[f].toUpperCase()))); gambarP(); };
     segar();
     // ----- gerak
-    const pos = { x: 200, y: 748 }; let tgt = null, naik = null, dekat = null, zum = 1, cam = { x: 0, y: 0 }, vw = 400, vh = 800, sk = 1, joy = { x: 0, y: 0 }, jalan = false, arah = 1, kunci = false, fase = 'muat', mati = false, rafId = 0, last = 0, bukaId = null; const keys = {}, sudah = new Set(), pindah = [];
-    const ukur = () => { vw = Math.min(vp.clientWidth, 560) || 400; vh = vp.clientHeight || 800; sk = (vw / W) * zum; };
+    const pos = lk ? { x: lk.mulai.x * W / lk.w, y: lk.mulai.y * W / lk.w } : { x: 200, y: 748 }; let tgt = null, naik = null, dekat = null, zum = 1, cam = { x: 0, y: 0 }, vw = 400, vh = 800, sk = 1, joy = { x: 0, y: 0 }, jalan = false, arah = 1, kunci = false, fase = 'muat', mati = false, rafId = 0, last = 0, bukaId = null; const keys = {}, sudah = new Set(), pindah = [];
+    const ukur = () => { vw = Math.min(vp.clientWidth, 560) || 400; vh = vp.clientHeight || 800; sk = Math.max((vw / W) * zum, (vh - NAV) / H); };
     const ro = new ResizeObserver(() => { ukur(); }); ro.observe(vp);
     const kamera = (cepat) => { const mx = Math.max(0, W * sk - vw), my = Math.max(0, H * sk + NAV - vh), tx = Math.max(0, Math.min(mx, pos.x * sk - vw / 2)), ty = Math.max(0, Math.min(my, pos.y * sk - vh * .58)), k = cepat || diam ? 1 : .14; cam.x += (tx - cam.x) * k; cam.y += (ty - cam.y) * k; dn.style.transform = `translate(${(-cam.x).toFixed(1)}px,${(-cam.y).toFixed(1)}px) scale(${sk.toFixed(4)})`; };
-    const taruh = (el, x, y) => { const s = .8 + .32 * Math.max(0, Math.min(1, (y - YMIN) / (YMAX - YMIN))); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${s.toFixed(3)})`; el.style.zIndex = String(Math.round(y)); };
+    const taruh = (el, x, y) => { const s = (.8 + .32 * Math.max(0, Math.min(1, (y - YMIN) / (YMAX - YMIN)))) * PS; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${s.toFixed(3)})`; el.style.zIndex = String(Math.round(y)); };
     const tmb = (k, sel) => { const e = root.querySelector(`.jl-bd[data-v="${k}"]`); if (e) e.classList.toggle('dekat', sel); };
     const teks = (t) => { $('.jl-tt').textContent = t; };
     const hitung = () => { let b = null, m = 1e9; ada.forEach((k) => { const s = st[k], dd = Math.hypot(pos.x - s.px, (pos.y - s.py) * 1.25); if (dd < 54 && dd < m) { m = dd; b = k; } }); if (b !== dekat) { if (dekat) tmb(dekat, false); dekat = b; if (b) tmb(b, true); $('.jl-ent').classList.toggle('siap', !!b); teks(b ? 'Enter: buka ' + st[b].nama : 'Dekati papan untuk membuka'); } };
@@ -127,7 +141,7 @@
         pe.classList.toggle('jalan', jalan); pe.querySelector('.jl-tk').style.setProperty('--ar', arah); hitung();
       }
       taruh(pe, pos.x, pos.y);
-      if (!diam) npc.forEach((n) => { n.w -= dt; if (n.w <= 0) { n.tx = 50 + rg() * 300; n.ty = 380 + rg() * 340; n.w = 2 + rg() * 5; } const dx = n.tx - n.x, dy = n.ty - n.y, dd = Math.hypot(dx, dy); if (dd > 3 && n.w > 0) { n.x += dx / dd * 26 * dt; n.y += dy / dd * 20 * dt; n.el.classList.add('jalan'); n.el.querySelector('.jl-tk').style.setProperty('--ar', dx > 0 ? 1 : -1); } else n.el.classList.remove('jalan'); taruh(n.el, n.x, n.y); }); else npc.forEach((n) => taruh(n.el, n.x, n.y));
+      if (!diam) npc.forEach((n) => { n.w -= dt; if (n.w <= 0) { n.tx = 50 + rg() * 300; n.ty = YMIN + 30 + rg() * (YMAX - YMIN - 50); n.w = 2 + rg() * 5; } const dx = n.tx - n.x, dy = n.ty - n.y, dd = Math.hypot(dx, dy); if (dd > 3 && n.w > 0) { n.x += dx / dd * 26 * dt; n.y += dy / dd * 20 * dt; n.el.classList.add('jalan'); n.el.querySelector('.jl-tk').style.setProperty('--ar', dx > 0 ? 1 : -1); } else n.el.classList.remove('jalan'); taruh(n.el, n.x, n.y); }); else npc.forEach((n) => taruh(n.el, n.x, n.y));
       kamera(false);
     };
     ukur(); gambarP(); taruh(pe, pos.x, pos.y); npc.forEach((n) => taruh(n.el, n.x, n.y)); kamera(true); rafId = requestAnimationFrame(tick);

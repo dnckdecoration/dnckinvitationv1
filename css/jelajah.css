@@ -109,3 +109,40 @@
 
 .jl-pb .dn-lencana,.jl-pb .dn-tanah,.jl-pb .dn-prop{display:none!important}
 @media(max-height:780px){.u .jl-mulai{position:sticky;bottom:4px;z-index:2}.jl-kartu{padding-bottom:6px}}
+/* Ornamen Dunia: kelopak, kupu-kupu, dan bingkai sudut */
+.jl-ptl,.jl-kup{translate:var(--x) var(--y)}
+.jl-ptl{animation:jl-ptl var(--d) linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes jl-ptl{0%{translate:var(--x) var(--y);rotate:0deg;opacity:0}12%{opacity:.9}88%{opacity:.9}100%{translate:calc(var(--x) + var(--g)) calc(var(--y) + 130px);rotate:300deg;opacity:0}}
+.jl-kup{animation:jl-kup var(--d) ease-in-out infinite}
+@keyframes jl-kup{0%,100%{translate:var(--x) var(--y)}25%{translate:calc(var(--x) + 34px) calc(var(--y) - 22px)}50%{translate:calc(var(--x) + 8px) calc(var(--y) - 54px)}75%{translate:calc(var(--x) - 32px) calc(var(--y) - 24px)}}
+.jl-say{transform-box:fill-box;transform-origin:center;animation:jl-say .28s ease-in-out infinite alternate}
+@keyframes jl-say{from{scale:1 1}to{scale:.2 1}}
+.jl-sd{position:absolute;inset:0;pointer-events:none;z-index:1}
+.jl-sd i{position:absolute;display:block;width:64px;height:64px;color:var(--jl-ak);opacity:.5}
+.jl-sd .a{top:70px;left:6px}.jl-sd .b{top:70px;right:6px;transform:scaleX(-1)}
+.jl-sd .c{bottom:calc(var(--jl-nav) + 4px);left:6px;transform:scaleY(-1)}.jl-sd .d{bottom:calc(var(--jl-nav) + 4px);right:6px;transform:scale(-1,-1)}
+@media(prefers-reduced-motion:reduce){.jl-ptl,.jl-kup,.jl-say{animation:none!important}}
+/* Suasana meriah */
+.jl-api{transform-box:fill-box;transform-origin:center;animation:jl-api 3.6s ease-out infinite;opacity:0}
+@keyframes jl-api{0%{scale:.1;opacity:0}12%{opacity:1}65%{scale:1;opacity:1}100%{scale:1.2;opacity:0}}
+.jl-sr{transform-box:view-box;animation:jl-sr 5s ease-in-out infinite alternate}.jl-sr.b{animation-delay:-2.5s;animation-direction:alternate-reverse}
+@keyframes jl-sr{from{rotate:-7deg}to{rotate:7deg}}
+.jl-lt{translate:var(--x) 770px;animation:jl-lt var(--d) linear infinite;opacity:0}
+@keyframes jl-lt{0%{translate:var(--x) 770px;opacity:0}8%{opacity:1}50%{translate:calc(var(--x) + var(--g)) 450px}92%{opacity:1}100%{translate:calc(var(--x) - var(--g)) 130px;opacity:0}}
+.jl-ht{translate:var(--x) 322px;transform-box:fill-box;animation:jl-ht 4.5s ease-out infinite;opacity:0}
+@keyframes jl-ht{0%{translate:var(--x) 322px;scale:.4;opacity:0}15%{opacity:1}100%{translate:calc(var(--x) + var(--g)) 226px;scale:1.2;opacity:0}}
+.jl-kf{translate:var(--x) var(--y);animation:jl-kf var(--d) linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes jl-kf{0%{translate:var(--x) var(--y);rotate:0deg;opacity:0}10%{opacity:1}90%{opacity:1}100%{translate:calc(var(--x) + var(--g)) calc(var(--y) + 260px);rotate:540deg;opacity:0}}
+.jl-np:not(.jalan) .jl-tk{animation:jl-jg .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes jl-jg{from{translate:0 0;rotate:-3deg}to{translate:0 -4px;rotate:3deg}}
+@media(prefers-reduced-motion:reduce){.jl-api,.jl-sr,.jl-lt,.jl-ht,.jl-kf,.jl-np .jl-tk{animation:none!important}.jl-api,.jl-lt,.jl-ht{opacity:0}}
+/* ---- Peta lukisan (gambar buatan sendiri) ---- */
+.jl-lk .jl-gb[hidden]{display:none}
+.jl-lk .jl-svg{display:block}
+.jl-bd.lk{transform:translate(-50%,-50%)}
+.jl-bd.lk span{box-sizing:border-box;min-width:100%;min-height:100%;justify-content:center;gap:3px;padding:0 6px;border-width:1.5px;border-radius:99px;font:800 10px/1 var(--fi),sans-serif;letter-spacing:.01em;text-transform:none;box-shadow:0 1.5px 0 rgba(0,0,0,.3),0 0 0 2px rgba(255,255,255,.55)}
+.jl-bd.lk::after{inset:-8px -4px}
+.jl-bd.lk.dekat span{transform:scale(1.12);box-shadow:0 0 0 2px #fff,0 0 12px 3px var(--jl-tb)}
+.jl-tgn{position:absolute;z-index:900;transform:translate(-50%,-50%);pointer-events:none;display:flex}
+.jl-tgn span{box-sizing:border-box;min-width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 6px;border-radius:99px;background:var(--jl-lt);color:var(--jl-tk);border:1.5px solid var(--jl-tk);font:800 9.5px/1 var(--fi),sans-serif;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.jl-lk .jl-ny{font-size:13px;padding:3px 8px;margin-bottom:6px}

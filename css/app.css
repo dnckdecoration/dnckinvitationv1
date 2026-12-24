@@ -128,3 +128,4 @@ html[data-tema=gelap] .lencana.menunggu{background:#4A3A10;color:#FFE19A}html[da
 .kd .lab.tb2{left:10px;right:auto;top:42px;background:#FFD66B;color:#2B2000}
 .sw3{display:flex;gap:8px;margin:2px 0 6px}.sw3 span{display:flex;border-radius:9px;overflow:hidden;border:1.5px solid rgba(0,0,0,.18)}.sw3 i{display:block;width:12px;height:16px}
 .tabs{flex-wrap:wrap}
+@media(max-width:820px){.demo{padding-bottom:84px}.demo .hp{height:min(844px,100dvh - 112px)}.demo .bawah{z-index:60}.demo .tutup2{z-index:60}}
